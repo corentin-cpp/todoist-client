@@ -1,0 +1,25 @@
+---
+interface Props {
+    type?: 'button' | 'submit';
+    variant?: 'primary' | 'secondary' | 'danger' | 'success';
+    class?: string;
+    id?: string;
+}
+
+const { type = 'button', variant = 'primary', class: className = '', id } = Astro.props;
+
+const variantClasses = {
+    primary: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md',
+    secondary: 'bg-gray-600 hover:bg-gray-700 text-white shadow-md',
+    danger: 'bg-red-600 hover:bg-red-700 text-white shadow-md',
+    success: 'bg-green-600 hover:bg-green-700 text-white shadow-md',
+};
+---
+
+<button 
+    type={type} 
+    class={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 hover:-translate-y-0.5 active:scale-100 ${variantClasses[variant]} ${className}`}
+    id={id}
+>
+    <slot />
+</button>

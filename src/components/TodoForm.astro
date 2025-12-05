@@ -1,0 +1,61 @@
+---
+import Button from './Button.astro';
+import Input from './Input.astro';
+import Card from './Card.astro';
+import { Plus } from 'lucide-astro';
+---
+
+<Card class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+        <Plus size={28} class="text-indigo-600" />
+        Ajouter une nouvelle tâche
+    </h2>
+    <form id="todo-form" class="flex flex-col sm:flex-row gap-4">
+        <div class="flex-1">
+            <Input 
+                type="text" 
+                id="task-input" 
+                name="task" 
+                placeholder="Entrez votre tâche..." 
+                required 
+            />
+        </div>
+        <Button type="submit" variant="primary" id="add-btn" class="flex items-center gap-2">
+            <Plus size={20} />
+            Ajouter
+        </Button>
+    </form>
+</Card>
+
+<script>
+    const form = document.getElementById('todo-form') as HTMLFormElement;
+    const input = document.getElementById('task-input') as HTMLInputElement;
+
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const task = input.value.trim();
+        if (!task) return;
+
+        try {
+            const response = await fetch('http://localhost:8080/api/todos', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ task, completed: false }),
+            });
+
+            if (response.ok) {
+                input.value = '';
+                window.dispatchEvent(new Event('todoAdded'));
+            } else {
+                console.error('Erreur lors de l\'ajout de la tâche');
+                alert('Erreur lors de l\'ajout de la tâche');
+            }
+        } catch (error) {
+            console.error('Erreur:', error);
+            alert('Erreur de connexion au serveur');
+        }
+    });
+</script>

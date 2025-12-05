@@ -1,0 +1,24 @@
+---
+import Table from '../components/Table.astro';
+import TodoForm from '../components/TodoForm.astro';
+import Layout from '../layouts/Layout.astro';
+import { CheckSquare } from 'lucide-astro';
+---
+
+<Layout>
+	<main class="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
+		<header class="text-center mb-12">
+			<div class="flex items-center justify-center gap-3 mb-4">
+				<CheckSquare size={48} class="text-indigo-600" />
+				<h1 class="text-5xl md:text-6xl font-bold text-gray-900">
+					Todoist Client
+				</h1>
+			</div>
+			<p class="text-xl text-gray-600">Gérez vos tâches avec élégance et simplicité</p>
+		</header>
+		
+		<TodoForm />
+		<Table />
+	</main>
+</Layout>
+
